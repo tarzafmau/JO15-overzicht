@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overzicht toetsweken, mogelijke toernooien, vakanties/feestdagen jan t/m juni 2027</title>
+<meta name="claude:search" content="Mobielvriendelijk weekoverzicht van januari tot juli 2027 met feestdagen, schoolvakanties, toetsweken van vijf middelbare scholen en mogelijke voetbaltoernooien voor JO15. Per week een kaart, met filters (zonder script) om alleen toetsweken, vakanties of toernooien te zien. Lijkt op een jaarkalender of seizoensplanner in kaartvorm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0e1a12);--card:light-dark(#ffffff,#16261b);--ink:light-dark(#122017,#e6efe8);--mut:light-dark(#5a6b5f,#9db3a3);--line:light-dark(#dde5dc,#24382a);--pitch:#1f7a3a;--pitch2:#17632f;--vak:light-dark(#e3f4e7,#1d3a26);--vakT:light-dark(#1b6b34,#8fe0a8);--tw:light-dark(#e6efff,#1b2a44);--twT:light-dark(#2453a6,#a9c4ff);--tn:light-dark(#fff1dd,#3a2a14);--tnT:light-dark(#a3560a,#ffc27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--pitch);color:#fff;padding:28px max(16px,5vw) 22px;position:relative;overflow:hidden}
+header svg{position:absolute;inset:0;width:100%;height:100%;opacity:.18;pointer-events:none}
+header h1{font-size:clamp(28px,6vw,42px);max-width:24ch;position:relative}
+header p{margin:8px 0 0;max-width:60ch;position:relative;color:#e4f5e8;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative}
+.legend span{background:rgba(255,255,255,.16);border-radius:99px;padding:3px 10px;font-size:13px}
+</style>
+<header>
+<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><rect x="10" y="10" width="380" height="180"/><line x1="200" y1="10" x2="200" y2="190"/><circle cx="200" cy="100" r="36"/><rect x="10" y="55" width="50" height="90"/><rect x="340" y="55" width="50" height="90"/></g></svg>
+<h1>Overzicht toetsweken, mogelijke toernooien, vakanties/feestdagen jan t/m juni 2027</h1>
+<p>Overzicht is gebaseerd op alle beschikbare openbare bronnen. Check altijd nog vooraf de sites van organisatoren, scholen en/of informeer bij de ouders.</p>
+<p>Het kan zijn dat er toernooien ontbreken, eerste insteek zijn toernooien geweest voor JO15 op niveau hoofdklasse, divisie 4 en 5. In mei en juni zijn nog toernooien in België en Duitsland toegevoegd.</p>
+<p>De meest voorkomende middelbare scholen onder de spelers zijn toegevoegd. Andere scholen kunnen worden toegevoegd dan wel namen spelers indien gewenst/bekend.</p>
+<div class="legend"><span>BD Beekdal</span><span>TaK Thomas a Kempis</span><span>TB Titus Brandsma</span><span>RR Rhedens Rozendaal</span><span>OC Olympus</span></div>
+</header>
+
+<style>
+.sr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(16px,5vw)}
+.f{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.f label{flex:none;display:flex;align-items:center;font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#f-all:checked~nav #l-all,#f-tw:checked~nav #l-tw,#f-vak:checked~nav #l-vak,#f-tn:checked~nav #l-tn{background:var(--pitch);border-color:var(--pitch);color:#fff}
+#f-all:focus-visible~nav #l-all,#f-tw:focus-visible~nav #l-tw,#f-vak:focus-visible~nav #l-vak,#f-tn:focus-visible~nav #l-tn,#lege:focus-visible~nav .tg{outline:3px solid var(--tnT);outline-offset:2px}
+.tg{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--mut);min-height:36px;cursor:pointer}
+.box{width:20px;height:20px;border:2px solid var(--mut);border-radius:5px;display:inline-block}
+#lege:checked~nav .box{background:var(--pitch);border-color:var(--pitch);box-shadow:inset 0 0 0 3px var(--bg)}
+#lege:checked~main .wk.leeg{display:none}
+#f-tw:checked~main .wk:not(.h-tw),#f-vak:checked~main .wk:not(.h-vak),#f-tn:checked~main .wk:not(.h-tn){display:none}
+#f-tw:checked~main li:not(.tw),#f-vak:checked~main li:not(.vak),#f-tn:checked~main li:not(.tn){display:none}
+#f-tw:checked~main .mo:not(:has(.h-tw)),#f-vak:checked~main .mo:not(:has(.h-vak)),#f-tn:checked~main .mo:not(:has(.h-tn)){display:none}
+#lege:checked~main .mo:not(:has(.wk:not(.leeg))){display:none}
+</style>
+<input type="radio" name="f" id="f-all" class="sr" checked><input type="radio" name="f" id="f-tw" class="sr"><input type="radio" name="f" id="f-vak" class="sr"><input type="radio" name="f" id="f-tn" class="sr"><input type="checkbox" id="lege" class="sr">
+<nav>
+<div class="f" role="group" aria-label="Filter">
+<label for="f-all" id="l-all">Alles</label>
+<label for="f-tw" id="l-tw">Toetsweken</label>
+<label for="f-vak" id="l-vak">Vakanties &amp; feestdagen</label>
+<label for="f-tn" id="l-tn">Toernooien</label>
+</div>
+<label class="tg" for="lege"><span class="box"></span> Lege weken verbergen</label>
+</nav>
+
+<style>
+main{padding:8px max(16px,5vw) 32px;max-width:900px;margin:0 auto}
+h2{font-size:22px;margin:26px 0 10px;color:var(--pitch)}
+:root[data-theme=dark] h2{color:#8fe0a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#8fe0a8}}
+.wk{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.wk.leeg{padding-block:8px}
+.nr{font:700 22px/1 Outfit,sans-serif;text-align:center;padding-top:2px}
+.nr small{display:block;font:400 11px Inter,sans-serif;color:var(--mut);margin-top:3px}
+.dt{font-weight:600;font-size:15px}
+.wk.leeg .dt{color:var(--mut);font-weight:400}
+ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+li{border-radius:9px;padding:6px 10px;font-size:15px;line-height:1.4}
+li b{font-weight:600}
+li.vak{background:var(--vak);color:var(--vakT)}
+li.tw{background:var(--tw);color:var(--twT)}
+li.tn{background:var(--tn);color:var(--tnT)}
+li a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+li i{font-style:normal;display:block;font-size:13px;opacity:.85}
+footer{padding:0 max(16px,5vw) 40px;max-width:900px;margin:0 auto;color:var(--mut);font-size:14px}
+footer p{margin:6px 0}
+</style>
+<main id="lijst">
+<div class="mo"><h2>Januari</h2>
+<section class="wk h-tn"><div class="nr">1<small>week</small></div><div><div class="dt">4–10 jan</div><ul><li class="tn"><b><a href="https://www.fc-tilburg.nl/wintertoernooi">FC Tilburg Wintertoernooi</a></b><i>Tilburg · za 9 jan · 1 dag · O15 divisie/hoofdklasse</i></li></ul></div></section>
+<section class="wk h-tw"><div class="nr">2<small>week</small></div><div><div class="dt">11–17 jan</div><ul><li class="tw"><b>BD – Toetsweek 2</b><i>ma 11 t/m vr 15 jan</i></li><li class="tw"><b>RR – Toetsweek</b><i>do 14 t/m wo 20 jan</i></li></ul></div></section>
+<section class="wk h-tw"><div class="nr">3<small>week</small></div><div><div class="dt">18–24 jan</div><ul><li class="tw"><b>OC – Toetsweek 2</b><i>ma 18 t/m vr 22 jan</i></li><li class="tw"><b>TaK – Toetsweek 2</b><i>wo 20 t/m di 26 jan</i></li><li class="tw"><b>TB – Toetsweek 2</b><i>do 21 t/m vr 29 jan</i></li><li class="tw"><b>RR – Toetsweek (vervolg)</b><i>t/m wo 20 jan</i></li></ul></div></section>
+<section class="wk h-tw"><div class="nr">4<small>week</small></div><div><div class="dt">25–31 jan</div><ul><li class="tw"><b>TaK – Toetsweek 2 (vervolg)</b><i>t/m di 26 jan</i></li><li class="tw"><b>TB – Toetsweek 2 (vervolg)</b><i>t/m vr 29 jan</i></li></ul></div></section>
+</div>
+<div class="mo"><h2>Februari</h2>
+<section class="wk leeg"><div class="nr">5<small>week</small></div><div><div class="dt">1–7 feb · niets gepland</div></div></section>
+<section class="wk h-vak"><div class="nr">6<small>week</small></div><div><div class="dt">8–14 feb</div><ul><li class="vak"><b>Voorjaarsvakantie</b><i>alle vijf scholen · za 6 t/m zo 14 feb</i></li></ul></div></section>
+<section class="wk leeg"><div class="nr">7<small>week</small></div><div><div class="dt">15–21 feb · niets gepland</div></div></section>
+<section class="wk leeg"><div class="nr">8<small>week</small></div><div><div class="dt">22–28 feb · niets gepland</div></div></section>
+</div>
+<div class="mo"><h2>Maart</h2>
+<section class="wk leeg"><div class="nr">9<small>week</small></div><div><div class="dt">1–7 mrt · niets gepland</div></div></section>
+<section class="wk leeg"><div class="nr">10<small>week</small></div><div><div class="dt">8–14 mrt · niets gepland</div></div></section>
+<section class="wk h-tw"><div class="nr">11<small>week</small></div><div><div class="dt">15–21 mrt</div><ul><li class="tw"><b>OC – Toetsweek 3 examenklassen</b><i>mavo 4, havo 5, vwo 6 · wo 17 t/m di 23 mrt</i></li><li class="tw"><b>TaK – Toetsweek 3 examenklassen</b><i>do 18 t/m do 25 mrt</i></li><li class="tw"><b>RR – Toetsweek 3</b><i>do 18 t/m do 25 mrt</i></li><li class="tw"><b>BD – Toetsweek 3</b><i>agenda noemt ook vr 19 mrt</i></li></ul></div></section>
+<section class="wk h-tn h-tw h-vak"><div class="nr">12<small>week</small></div><div><div class="dt">22–28 mrt</div><ul><li class="vak"><b>Goede Vrijdag</b><i>vr 26 mrt</i></li><li class="vak"><b>Eerste Paasdag</b><i>zo 28 mrt</i></li><li class="tw"><b>BD – Toetsweek 3</b><i>ma 22 t/m do 25 mrt</i></li><li class="tw"><b>OC, TaK, RR – Toetsweek 3 examenklassen (vervolg)</b><i>OC t/m di 23, TaK en RR t/m do 25 mrt</i></li><li class="tn"><b><a href="https://www.stolsvoetbal.nl/paascup-utrecht/">Paascup Utrecht</a></b><i>Vleuten · za 27 + zo 28 mrt · 2 dagen · JO15 hoofdklasse/divisie</i></li></ul></div></section>
+<section class="wk h-tn h-tw h-vak"><div class="nr">13<small>week</small></div><div><div class="dt">29 mrt – 4 apr</div><ul><li class="vak"><b>Tweede Paasdag</b><i>ma 29 mrt</i></li><li class="tw"><b>TaK – Toetsweek 3 niet-examenklassen</b><i>wo 31 mrt t/m di 6 apr</i></li><li class="tw"><b>TB – Toetsweek 3 mavo 4 en havo 5</b><i>di 30 mrt t/m ma 5 apr</i></li><li class="tn"><b><a href="https://wv-hedw.nl/activiteiten/toernooien/28-29-maart-2027-wv-hedw-paastoernooi/">WV-HEDW Paastoernooi</a></b><i>Amsterdam · ma 29 mrt (Tweede Paasdag) · 1 dag · O15 2e divisie t/m hoofdklasse</i></li></ul></div></section>
+</div>
+<div class="mo"><h2>April</h2>
+<section class="wk h-tw"><div class="nr">14<small>week</small></div><div><div class="dt">5–11 apr</div><ul><li class="tw"><b>OC – Toetsweek 3 niet-examenklassen</b><i>ma 5 t/m vr 9 apr</i></li><li class="tw"><b>TaK – Toetsweek 3 niet-examenklassen (vervolg)</b><i>t/m di 6 apr</i></li><li class="tw"><b>TB – Toetsweek 3 mavo 4 en havo 5 (vervolg)</b><i>t/m ma 5 apr</i></li><li class="tw"><b>TB – Toetsweek 3 mavo 3, havo 3 en havo 4</b><i>wo 7 t/m wo 14 apr</i></li></ul></div></section>
+<section class="wk h-tw"><div class="nr">15<small>week</small></div><div><div class="dt">12–18 apr</div><ul><li class="tw"><b>TB – Toetsweek 3 mavo 3, havo 3 en havo 4 (vervolg)</b><i>t/m wo 14 apr</i></li></ul></div></section>
+<section class="wk leeg"><div class="nr">16<small>week</small></div><div><div class="dt">19–25 apr · niets gepland</div></div></section>
+<section class="wk h-vak"><div class="nr">17<small>week</small></div><div><div class="dt">26 apr – 2 mei</div><ul><li class="vak"><b>Koningsdag</b><i>di 27 apr</i></li><li class="vak"><b>Meivakantie</b><i>alle vijf scholen · vanaf za 24 apr</i></li></ul></div></section>
+</div>
+<div class="mo"><h2>Mei</h2>
+<section class="wk h-tn h-vak"><div class="nr">18<small>week</small></div><div><div class="dt">3–9 mei</div><ul><li class="vak"><b>Bevrijdingsdag</b><i>wo 5 mei</i></li><li class="vak"><b>Hemelvaartsdag</b><i>do 6 mei</i></li><li class="vak"><b>Meivakantie (vervolg)</b><i>BD, OC en RR t/m zo 9 mei · TaK t/m vr 7 mei · TB t/m di 4 mei, daarna vrij t/m vr 7 mei</i></li><li class="tn"><b><a href="https://www.euro-sportring.com/en/euro-cup-tornooi">Euro-Cup Tornooi</a></b><i>Hamont-Achel (BE) · vr 7 + za 8 mei (Hemelvaart) · 2 dagen · niveau gemengd</i></li><li class="tn"><b><a href="https://www.ballfreunde.com/en/turniere/mieve-cup-belgien">Nations Cup Belgium</a></b><i>Oudsbergen (BE) · vr 7 t/m zo 9 mei · 2,5 dagen · niveau gemengd</i></li></ul></div></section>
+<section class="wk h-tn h-vak"><div class="nr">19<small>week</small></div><div><div class="dt">10–16 mei</div><ul><li class="vak"><b>Eerste Pinksterdag</b><i>zo 16 mei</i></li><li class="tn"><b><a href="https://www.euro-sportring.com/en/north-sea-trophy">North Sea Trophy</a></b><i>Oostende (BE) · za 15 + zo 16 mei · 2 dagen · niveau gemengd</i></li><li class="tn"><b><a href="https://www.youngtalentsgroup.com/">Germany Cup</a></b><i>Dortmund (DE) · vr 14 t/m zo 16 mei · 2–3 dagen · niveau gemengd</i></li></ul></div></section>
+<section class="wk h-vak"><div class="nr">20<small>week</small></div><div><div class="dt">17–23 mei</div><ul><li class="vak"><b>Tweede Pinksterdag</b><i>ma 17 mei</i></li></ul></div></section>
+<section class="wk h-tn"><div class="nr">21<small>week</small></div><div><div class="dt">24–30 mei</div><ul><li class="tn"><b><a href="https://www.euro-sportring.com/nl/flanders-cup">Flanders Cup</a></b><i>Oostende (BE) · za 29 + zo 30 mei · 2 dagen · niveau gemengd</i></li><li class="tn"><b><a href="https://hagelandcup.be/en/home-en/">Hageland Cup</a></b><i>Tongerlo (BE) · za 29 + zo 30 mei · 2 dagen · indeling op leeftijd, niet op niveau</i></li><li class="tn"><b><a href="https://www.wmsoccerevents.be/belgium-sea-cup">Belgium Sea Cup</a></b><i>De Panne (BE) · za 29 + zo 30 mei · 2 dagen · U15 11 tegen 11 · niveau gemengd</i></li></ul></div></section>
+<section class="wk h-tn"><div class="nr">22<small>week</small></div><div><div class="dt">31 mei – 6 jun</div><ul><li class="tn"><b><a href="https://www.stolsvoetbal.nl/pelt-cup/">Pelt Cup</a></b><i>Overpelt (BE) · vr 4 t/m zo 6 jun · 2 dagen + teamweekend · JO15 hoofdklasse en divisie</i></li><li class="tn"><b><a href="https://www.youngtalentsgroup.com/">Germany Cup</a></b><i>Keulen (DE) · vr 4 t/m zo 6 jun · 2–3 dagen · niveau gemengd</i></li></ul></div></section>
+</div>
+<div class="mo"><h2>Juni</h2>
+<section class="wk h-tn"><div class="nr">23<small>week</small></div><div><div class="dt">7–13 jun</div><ul><li class="tn"><b><a href="https://www.vdz-arnhem.nl/1593/arnhembridgecup/">Arnhem Bridge Cup (VDZ)</a></b><i>Arnhem · za 12 + zo 13 jun · 2 dagen · O15 hoofdklasse/divisie</i></li><li class="tn"><b><a href="https://lighttowncup.com/en/">Lighttown Cup</a></b><i>Nuenen (RKSV Nuenen) · za 12 jun · 1 dag · JO15, geen niveau-indeling vermeld</i></li><li class="tn"><b><a href="https://voetbalvaria.nl/toernooi/sc-leovardia-weekendtoernooi/">sc Leovardia Weekendtoernooi</a></b><i>Leeuwarden · vr 11 t/m zo 13 jun · 2 dagen + 2 overnachtingen · O15 5e div en hfd t/m 3e; 5e div speelt een leeftijd hoger · onzeker of deze doorgaat (check organisatie)</i></li></ul></div></section>
+<section class="wk h-tn"><div class="nr">24<small>week</small></div><div><div class="dt">14–20 jun</div><ul><li class="tn"><b><a href="https://www.groenester.nl/2026/09/13/uitnodiging-jubileumeditie-internationale-jeugdvoetbaltoernooien-groene-ster-2027/">Groene Ster jeugdtoernooi</a></b><i>Heerlerheide · za 19 jun · 1 dag · JO15 hoog, middag</i></li><li class="tn"><b><a href="https://www.youngtalentsgroup.com/tournaments/netherlands/venlo/germany-cup-venlo">Germany Cup</a></b><i>Venlo · vr 18 t/m zo 20 jun · 2–3 dagen · niveau gemengd</i></li></ul></div></section>
+<section class="wk leeg"><div class="nr">25<small>week</small></div><div><div class="dt">21–27 jun · niets gepland</div></div></section>
+<section class="wk h-tw"><div class="nr">26<small>week</small></div><div><div class="dt">28 jun – 4 jul</div><ul><li class="tw"><b>BD – Toetsweek 4</b><i>do 1 t/m wo 7 jul</i></li><li class="tw"><b>RR – Toetsweek 4</b><i>do 1 t/m wo 7 jul</i></li></ul></div></section>
+</div>
+</main>
+<footer>
+<p>Toetsweek 4 van OC, TaK en TB valt in week 27 (5–14 juli). Kerstvakantie eindigt 3 januari; zomervakantie begint na week 26. Nieuwjaarsdag (1 jan) valt in week 53 van 2026.</p>
+<p>Toernooien met ‘niveau gemengd’: geen niveau-indeling bekend. Datums kunnen nog wijzigen; check de site van de organisator.</p>
+</footer>
+
+</body>
+</html>
